@@ -15,12 +15,12 @@ r.post('/', asyncHandler(async (_req, res) => {
   if (count > 0) return res.status(400).json({ error: 'La base ya tiene datos. Borra la colección o usa una base vacía.' });
 
   const usuarios = await Usuario.insertMany([
-    { nombre: 'Daniela Gómez', rol: 'asistente' },
-    { nombre: 'Carlos Mendoza', rol: 'gerente_general' },
-    { nombre: 'Laura Restrepo', rol: 'gerente_comercial' },
-    { nombre: 'Juan Ruiz', rol: 'admin' },
-    { nombre: 'Pedro Pardo', rol: 'asistente' },
-    { nombre: 'Marcela Torres', rol: 'consulta' },
+    { nombre: 'Daniela Gómez', email: 'daniela@proastec.co', password: '123', rol: 'asistente' },
+    { nombre: 'Carlos Mendoza', email: 'carlos@proastec.co', password: '123', rol: 'gerente_general' },
+    { nombre: 'Laura Restrepo', email: 'laura@proastec.co', password: '123', rol: 'gerente_comercial' },
+    { nombre: 'Juan Ruiz', email: 'juan@proastec.co', password: '123', rol: 'admin' },
+    { nombre: 'Pedro Pardo', email: 'pedro@proastec.co', password: '123', rol: 'asistente' },
+    { nombre: 'Marcela Torres', email: 'marcela@proastec.co', password: '123', rol: 'consulta' },
   ]);
 
   const empresas = await Empresa.insertMany([
