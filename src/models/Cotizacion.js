@@ -1,4 +1,4 @@
-﻿import mongoose from 'mongoose';
+import mongoose from 'mongoose';
 
 const archivoSchema = new mongoose.Schema({ nombre: String, sizeKb: Number }, { _id: false });
 
@@ -8,6 +8,7 @@ const schema = new mongoose.Schema({
   version: { type: Number, required: true },
   fecha: String,
   archivo: archivoSchema,
+  pdfUrl: { type: String },
   vigente: { type: Boolean, default: true },
 }, { timestamps: true });
 
