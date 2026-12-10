@@ -1,4 +1,4 @@
-﻿import { Router } from 'express';
+import { Router } from 'express';
 import Empresa from '../models/Empresa.js';
 import { asyncHandler } from '../middlewares/asyncHandler.js';
 
@@ -7,6 +7,12 @@ const r = Router();
 r.get('/', asyncHandler(async (_req, res) => {
   const items = await Empresa.find().sort({ createdAt: -1 });
   res.json(items);
+}));
+
+r.get('/:id', asyncHandler(async (req, res) => {
+  const item = await Empresa.findById(req.params.id);
+  if (!item) return res.status(404).json({ error: 'No encontrada' });
+  res.json(item);
 }));
 
 r.post('/', asyncHandler(async (req, res) => {
